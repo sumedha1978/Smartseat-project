@@ -1,0 +1,30 @@
+# Node modules (always exclude)
+node_modules
+
+# Build output (Docker will build fresh)
+dist
+build
+
+# Logs
+npm-debug.log
+yarn-debug.log
+yarn-error.log
+
+# Git
+.git
+.gitignore
+
+# Docker files (optional but recommended)
+
+# Env files (avoid leaking secrets)
+.env
+.env.*
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode
+.idea
+
+# Misc
+README.md

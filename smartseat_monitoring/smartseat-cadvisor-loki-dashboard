@@ -1,0 +1,87 @@
+{
+  "id": null,
+  "title": "Container Metrics & Logs",
+  "tags": ["cadvisor", "loki", "containers"],
+  "timezone": "browser",
+  "schemaVersion": 36,
+  "version": 1,
+  "refresh": "30s",
+  "panels": [
+    {
+      "type": "graph",
+      "title": "CPU Usage",
+      "datasource": "Prometheus",
+      "targets": [
+        {
+          "expr": "rate(container_cpu_usage_seconds_total{name!=\"\"}[1m])",
+          "legendFormat": "{{name}}"
+        }
+      ],
+      "gridPos": { "x": 0, "y": 0, "w": 12, "h": 8 }
+    },
+    {
+      "type": "graph",
+      "title": "Memory Usage",
+      "datasource": "Prometheus",
+      "targets": [
+        {
+          "expr": "container_memory_working_set_bytes{name!=\"\"}",
+          "legendFormat": "{{name}}"
+        }
+      ],
+      "gridPos": { "x": 12, "y": 0, "w": 12, "h": 8 }
+    },
+    {
+      "type": "graph",
+      "title": "Network Traffic",
+      "datasource": "Prometheus",
+      "targets": [
+        {
+          "expr": "rate(container_network_receive_bytes_total{name!=\"\"}[1m])",
+          "legendFormat": "{{name}} RX"
+        },
+        {
+          "expr": "rate(container_network_transmit_bytes_total{name!=\"\"}[1m])",
+          "legendFormat": "{{name}} TX"
+        }
+      ],
+      "gridPos": { "x": 0, "y": 8, "w": 12, "h": 8 }
+    },
+    {
+      "type": "logs",
+      "title": "Frontend Logs",
+      "datasource": "Loki",
+      "targets": [
+        { "expr": "{container=\"smartseat-frontend\"}" }
+      ],
+      "gridPos": { "x": 12, "y": 8, "w": 12, "h": 8 }
+    },
+    {
+      "type": "logs",
+      "title": "Backend Logs",
+      "datasource": "Loki",
+      "targets": [
+        { "expr": "{container=\"smartseat-backend\"}" }
+      ],
+      "gridPos": { "x": 0, "y": 16, "w": 12, "h": 8 }
+    },
+    {
+      "type": "logs",
+      "title": "Database Logs",
+      "datasource": "Loki",
+      "targets": [
+        { "expr": "{container=\"postgres\"}" }
+      ],
+      "gridPos": { "x": 12, "y": 16, "w": 12, "h": 8 }
+    },
+    {
+      "type": "logs",
+      "title": "MQTT Logs",
+      "datasource": "Loki",
+      "targets": [
+        { "expr": "{container=\"mqtt-broker\"}" }
+      ],
+      "gridPos": { "x": 0, "y": 24, "w": 12, "h": 8 }
+    }
+  ]
+}

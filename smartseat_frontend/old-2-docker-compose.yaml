@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  frontend:
+    image: 266370623751.dkr.ecr.ap-south-1.amazonaws.com/smartseat-frontend:latest
+    container_name: smartseat-frontend
+    ports:
+      - "3000:80"   # Host port 3000 → Container port 80
+    restart: always
+    networks:
+      - app-network
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: "512M"
+        reservations:
+          cpus: "0.25"
+          memory: "256M"
+
+networks:
+  app-network:
+    external: true
+

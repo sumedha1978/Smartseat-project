@@ -1,0 +1,21 @@
+version: "3.8"
+
+services:
+  backend:
+    image: 463200133991.dkr.ecr.ap-south-1.amazonaws.com/smartseat-backend:latest
+    container_name: smartseat-backend
+    ports:
+      - "7000:7000"
+    environment:
+      MQTT_BROKER: "tcp://mqtt-broker:1883"
+      MQTT_USERNAME: "mqttuser"
+      MQTT_PASSWORD: "Admin@123"
+      JAVA_OPTS: "-Xms256m -Xmx512m"
+    restart: always
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    external: true
+

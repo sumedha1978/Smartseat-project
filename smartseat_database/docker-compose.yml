@@ -1,0 +1,25 @@
+version: "3.8"
+
+services:
+  database:
+    image: postgres:15
+    container_name: postgres
+    restart: always
+
+    env_file:
+      - ./env/postgres.env  
+
+    ports:
+      - "5432:5432"   # expose DB to host/network
+
+    volumes:
+      - /opt/database/data:/var/lib/postgresql/data
+
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    external: true
+    name: app-network
+

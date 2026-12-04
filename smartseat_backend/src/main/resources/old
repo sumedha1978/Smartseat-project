@@ -1,0 +1,50 @@
+spring.application.name=SeatingSolution
+#server.port=8080
+server.port=7000
+server.address=0.0.0.0
+#Database
+spring.datasource.url=jdbc:postgresql://localhost:5432/seatingsolution
+spring.datasource.username=Smartseat
+spring.datasource.password=ak123
+spring.datasource.driver-class-name=org.postgresql.Driver
+
+
+#spring.datasource.url=jdbc:postgresql://localhost:5432/seatingsolution
+#spring.datasource.username= postgres
+#spring.datasource.password= ak123
+
+
+#JPA and hibernate Properties
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
+
+# Optional: Better formatting for SQL logs
+spring.jpa.properties.hibernate.format_sql=true
+
+# JWT
+jwt.secret=changeMeToAReallyLongRandomStringAtLeast64Chars_change_me_now_64plus________________________________
+jwt.expiration-ms=36000000
+
+# MQTT
+#mqtt.broker=tcp://13.203.253.8:1883
+#mqtt.username=npm
+#mqtt.password=admin123
+#mqtt.client-id-prefix=seat_subscriber_
+#mqtt.topic=seat/#
+#mqtt.keepalive-seconds=60
+#mqtt.clean-session=true
+mqtt.broker=tcp://172.25.10.163:1883
+mqtt.username=Fotacontroller
+mqtt.password=Fotademo
+mqtt.client-id-prefix=seat_subscriber_
+mqtt.topic=seat/#
+mqtt.keepalive-seconds=60
+mqtt.clean-session=true
+#mqtt.broker=tcp://172.25.60.59:1883
+#mqtt.username=Allygram
+#mqtt.password=Grammer
+#mqtt.client-id-prefix=backend_
+#mqtt.topic=seat/#
+#mqtt.keepalive-seconds=20
+#mqtt.clean-session=true
